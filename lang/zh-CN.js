@@ -68,10 +68,10 @@ window.HORMUZ_LANG['zh-CN'] = {
     'title.retreatHint': '<b>比起赚多少，更考验你何时收手。</b>每完成一份合同，都可以选择接下一份工作还是撤离。',
     'title.keysPc': '<b>操舵：</b>A/D 或 ←/→（按住时转舵，松开后回到中央。船会一边前进一边划弧线转弯）<br>' +
       '<b>其他：</b>W/S 或 ↑/↓ 油门　Space 冲刺　G GPS　P 暂停（画面下方的开关也可以用鼠标操作）<br>' +
-      '<b>装载／交付：</b>在黄色圆圈内切换到“停止”或充分减速',
+      '<b>装载／交付：</b> 接近黄色圆圈时提前切换到“停止”（从常速按两次S）。开启DASH时半速也不会减速。再次起航前请关闭DASH。',
     'title.keysTouch': '<b>操舵：</b>按住左下的 ◀ ▶ 时转舵，松开后回到中央<br>' +
       '<b>其他：</b>右下的 ▲加速、▼减速、DASH、GPS　按上方的 II 暂停（请横屏游玩）<br>' +
-      '<b>装载／交付：</b>在黄色圆圈内按 ▼ 切换到“停止”',
+      '<b>装载／交付：</b> 接近黄色圆圈时提前切换到“停止”（从常速按两次▼）。开启DASH时半速也不会减速。再次起航前请关闭DASH。',
 
     'btn.continue': '继续游戏',
     'btn.continueSub': '从 STAGE {stage} 开始 ／ 累计 {banked}',
@@ -109,12 +109,12 @@ window.HORMUZ_LANG['zh-CN'] = {
 
     'msg.sail': 'STAGE {stage} 出航！\n前往原油码头',
     'msg.strait': '已进入霍尔木兹海峡\n合同已无法解除',
-    'msg.loaded': '原油满载！返回VLCC\n船身变重，操控变得迟钝',
+    'msg.loaded': '原油满载！返回VLCC\n船身变重，请提前减速',
     'msg.spotted': '⚠ 被武装小艇发现了！',
     'msg.warnShots': '⚠ 警告射击！',
     'msg.injured': '船员受伤！（伤员 {n}名）',
-    'msg.droneLoaded': '被自爆无人机击中！货物起火！\n剩余耐久：还能承受{n}发',
-    'msg.droneEmpty': '被自爆无人机击中！\n剩余耐久：还能承受{n}发',
+    'msg.droneLoaded': '被自爆无人机击中！货物起火！\n再中{n}发将沉没',
+    'msg.droneEmpty': '被自爆无人机击中！\n再中{n}发将无法航行',
     'msg.missile': '⚠ 导弹警报！\n远离红色圆圈！',
     'msg.mineInvincible': '触雷！（无敌：无伤害）',
     'msg.missileInvincible': '导弹直击！（无敌：无伤害）',
@@ -147,7 +147,7 @@ window.HORMUZ_LANG['zh-CN'] = {
     'hud.lbl.stage': '关卡',
     'hud.lbl.cargo': '货物',
     'hud.lbl.hull': '船体状态',
-    'hud.lbl.drone': '无人机中弹',
+    'hud.lbl.drone': '无人机累计{hits}发',
     'hud.lbl.gun': '枪击中弹',
     'hud.lbl.crew': '船员',
     'hud.lbl.engine': '主机状态',
@@ -158,7 +158,12 @@ window.HORMUZ_LANG['zh-CN'] = {
     'hud.lbl.loss': '本次损失',
     'hud.loaded': '原油满载',
     'hud.empty': '空载',
-    'hud.drone': '{hits}次 / 上限{limit}（还剩{left}）',
+    'hud.brakeAt': '剩约{d} m时减速',
+    'hud.brakeNow': '停止：{key} × {n}',
+    'hud.droneEmpty': '损伤{pct}% · 再中{left}发失航',
+    'hud.droneLoaded': '损伤{pct}% · 再中{left}发沉没',
+    'hud.disabled': '无法航行',
+    'hud.sunk': '已沉没',
     'hud.gun': '{n}发',
     'hud.crew': '受伤 {n} / {total}名',
     'hud.expoLow': '低（隐蔽）',

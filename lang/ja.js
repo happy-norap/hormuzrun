@@ -56,10 +56,10 @@ window.HORMUZ_LANG['ja'] = {
     'title.retreatHint': '<b>稼ぐことより、どこで手を引くかが問われる。</b>契約を終えるたびに、次の仕事を受けるか撤退するかを選べる。',
     'title.keysPc': '<b>操舵：</b>A/D または ←/→（押している間だけ舵が切れ、離すと中央に戻る。船は前進しながら弧を描いて曲がる）<br>' +
       '<b>その他：</b>W/S・↑/↓ スロットル　Space ダッシュ　G GPS　P 一時停止（画面下のスイッチはマウスでも操作可）<br>' +
-      '<b>積み込み／引き渡し：</b>黄色い円の中で「停止」または十分に減速する',
+      '<b>積み込み／引き渡し：</b> 黄色い円に向けて早めに「停止」へ（通常からSを2回）。DASH中は半速でも減速しません。再発進前にDASHをオフに。',
     'title.keysTouch': '<b>操舵：</b>左下の ◀ ▶ を押している間だけ舵が切れ、離すと中央に戻る<br>' +
       '<b>その他：</b>右下の ▲加速・▼減速、DASH、GPS　上の II で一時停止（横向きでプレイ）<br>' +
-      '<b>積み込み／引き渡し：</b>黄色い円の中で ▼ を押して「停止」にする',
+      '<b>積み込み／引き渡し：</b> 黄色い円に向けて早めに「停止」へ（通常から▼を2回）。DASH中は半速でも減速しません。再発進前にDASHをオフに。',
 
     // ---- タイトルのボタン・セーブ ----
     'btn.continue': 'CONTINUE',
@@ -102,12 +102,12 @@ window.HORMUZ_LANG['ja'] = {
     // ---- 航行中のメッセージ ----
     'msg.sail': 'STAGE {stage} 出航！\n原油ターミナルへ向かえ',
     'msg.strait': 'ホルムズ海峡に進入\nもう契約は破棄できない',
-    'msg.loaded': '原油満載！ VLCCへ帰還せよ\n船が重くなり、操船が鈍くなった',
+    'msg.loaded': '原油満載！ VLCCへ帰還せよ\n船が重い。帰りは早めに減速を',
     'msg.spotted': '⚠ 武装小型艇に発見された！',
     'msg.warnShots': '⚠ 警告射撃！',
     'msg.injured': '乗組員が負傷！（負傷者 {n}名）',
-    'msg.droneLoaded': '自爆ドローン被弾！ 積荷が炎上！\n残り耐久：あと{n}発',
-    'msg.droneEmpty': '自爆ドローン被弾！\n残り耐久：あと{n}発',
+    'msg.droneLoaded': '自爆ドローン被弾！ 積荷が炎上！\nあと{n}発で沈没',
+    'msg.droneEmpty': '自爆ドローン被弾！\nあと{n}発で航行不能',
     'msg.missile': '⚠ ミサイル警報！\n赤い円から離れろ！',
     'msg.mineInvincible': '機雷に接触！（無敵：ノーダメージ）',
     'msg.missileInvincible': 'ミサイル直撃！（無敵：ノーダメージ）',
@@ -143,7 +143,7 @@ window.HORMUZ_LANG['ja'] = {
     'hud.lbl.stage': 'ステージ',
     'hud.lbl.cargo': '積荷',
     'hud.lbl.hull': '船体状態',
-    'hud.lbl.drone': 'ドローン被弾',
+    'hud.lbl.drone': 'ドローン計{hits}発',
     'hud.lbl.gun': '銃撃被弾',
     'hud.lbl.crew': '乗組員',
     'hud.lbl.engine': '機関状態',
@@ -154,7 +154,12 @@ window.HORMUZ_LANG['ja'] = {
     'hud.lbl.loss': '今回の損失',
     'hud.loaded': '原油満載',
     'hud.empty': '空荷',
-    'hud.drone': '{hits}回 / 上限{limit}（あと{left}）',
+    'hud.brakeAt': '残り約{d} mで減速',
+    'hud.brakeNow': '停止へ {key} × {n}',
+    'hud.droneEmpty': '損傷{pct}%・あと{left}発で航行不能',
+    'hud.droneLoaded': '損傷{pct}%・あと{left}発で沈没',
+    'hud.disabled': '航行不能',
+    'hud.sunk': '沈没',
     'hud.gun': '{n}発',
     'hud.crew': '負傷 {n} / {total}名',
     'hud.expoLow': '低（隠密）',

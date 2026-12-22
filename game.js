@@ -1547,6 +1547,7 @@ function updateDrones(dt) {
     if (G.mode !== 'play') return;
   }
 }
+const DRONE_FATAL = 0.999; // 累積誤差を許容する既存の判定値を表示にも使用
 function droneHit(p) {
   G.droneHits++;
   const limit = G.loaded ? C.DRONE_LIMIT_LOADED : C.DRONE_LIMIT_EMPTY;
@@ -1564,10 +1565,13 @@ function droneHit(p) {
     damageHull(C.HULL_DAMAGE.DRONE_EMPTY);
     noise(0.8, 0.4, 700);
   }
-  if (G.droneDmg >= 0.999) { gameOver(G.loaded ? 'drone_loaded' : 'drone_empty'); return; }
+  if (G.droneDmg >= DRONE_FATAL) { gameOver(G.loaded ? 'drone_loaded' : 'drone_empty'); return; }
   showMsg(T(G.loaded ? 'msg.droneLoaded' : 'msg.droneEmpty', { n: dronesLeft() }), '#ff6b5e', 2.2);
 }
-function dronesLeft() { const per = 1 / (G.loaded ? C.DRONE_LIMIT_LOADED : C.DRONE_LIMIT_EMPTY); return Math.max(0, Math.ceil((1 - G.droneDmg) / per - 1e-6)); }
+function dronesLeft() {
+  const per = 1 / (G.loaded ? C.DRONE_LIMIT_LOADED : C.DRONE_LIMIT_EMPTY);
+  return Math.max(0, Math.ceil((DRONE_FATAL - (G.droneDmg || 0)) / per));
+}
 
 // ミサイル
 function updateMissiles(dt) {
@@ -1576,19 +1580,19 @@ function updateMissiles(dt) {
     G.missileT -= dt;
     if (G.missileT <= 0 && !inZone(TERM_ZONE)) {
       G.missileT = P.missileInterval * (C.ATTACK_INTERVAL_SCALE || 1) * rand(0.85, 1.15);
-      const T = C.MISSILE_FLIGHT_TIME;
+      const flightTime = C.MISSILE_FLIGHT_TIME;
       const lz = clamp(S.z + rand(-120, 120), -900 * L, 900 * L);
       const launch = new THREE.Vector3(iranShore(lz) + 140, 20, lz);
       const lead = P.missileLead;
       const fx = gpsFx(), err = randDisk(fx.MISSILE_AIM_ERROR);
-      const aim = new THREE.Vector3(S.x + S.vx * T * lead + err.x, 1, S.z + S.vz * T * lead + err.z);
+      const aim = new THREE.Vector3(S.x + S.vx * flightTime * lead + err.x, 1, S.z + S.vz * flightTime * lead + err.z);
       const m = makeMissile(); scene.add(m);
       const warnR = C.MISSILE_WARNING_RADIUS * fx.WARN_SCALE, wo = randDisk(warnR * fx.WARN_OFFSET);
       const ring = new THREE.Mesh(geoRing, new THREE.MeshBasicMaterial({ color: 0xff1010, transparent: true, opacity: 0.8, depthWrite: false, fog: false }));
       ring.position.set(aim.x + wo.x, 0.5, aim.z + wo.z);
       ring.scale.setScalar(warnR);
       scene.add(ring);
-      missiles.push({ mesh: m, ring, launch, aim, t: 0, T, prev: launch.clone(), warnR });
+      missiles.push({ mesh: m, ring, launch, aim, t: 0, T: flightTime, prev: launch.clone(), warnR });
       explosion(launch.x, launch.y, launch.z, 0.6);
       showMsg(T('msg.missile'), '#ff3020', 2.2);
       for (let k = 0; k < 3; k++) setTimeout(() => beep(1200, 0.15, 0.07, 'square'), k * 220);
@@ -1677,6 +1681,36 @@ function syncShipMesh(dt) {
 
 // ---------------------------------------------------------------- HUD
 const warnEl = $('warn');
+// 直進で今「停止」を選んだ場合の作業速度までの距離。船の状態には書き込まない。
+function brakingDistance(speed, engine, loaded) {
+  const h = loaded ? C.HANDLING.LOADED : C.HANDLING.EMPTY;
+  const dt = 1 / 60, grip = 1 - Math.exp(-h.GRIP * dt);
+  let distance = 0;
+  for (let i = 0; speed >= C.DOCK_MAX_SPEED && i < 60 * 60; i++) {
+    engine = Math.max(0, engine - h.DECEL * dt);
+    speed += (engine - speed) * grip;
+    distance += speed * dt;
+  }
+  return distance;
+}
+
+function updateBrakeHint(dest, distance, sp) {
+  const el = $('hBrake'), s = G.ship;
+  const approaching = (dest.x - s.x) * s.vx + (dest.z - s.z) * s.vz > 0;
+  if (G.mode !== 'play' || G.stage > C.STAGE_COUNT || !G.gps || G.gpsJam > 0 ||
+      !G.throttle || s.grounded || sp < C.DOCK_MAX_SPEED || (!approaching && distance >= dest.r)) {
+    el.textContent = '';
+    el.classList.remove('due');
+    return;
+  }
+  // 円の中心を基準に操作の余裕を最大1秒分取り、5秒手前から予告。
+  const start = brakingDistance(sp, s.speed, G.loaded) + Math.min(sp, dest.r * 0.75);
+  const due = distance <= start;
+  el.classList.toggle('due', due);
+  el.textContent = due ? T('hud.brakeNow', { key: isTouchUI() ? '▼' : 'S', n: G.throttle })
+    : distance <= start + sp * 5 ? T('hud.brakeAt', { d: Math.round(start * 10) }) : '';
+}
+
 function updateHud() {
   const S = G.ship, sp = shipSpeed();
   $('hStage').textContent = `${Math.min(G.stage, 99)} / ${C.STAGE_COUNT}`;
@@ -1685,9 +1719,13 @@ function updateHud() {
   $('hHull').textContent = Math.ceil(G.hull) + '%';
   $('hHullBar').style.width = G.hull + '%';
   $('hHullBar').style.background = G.hull > 60 ? '#5fd17a' : G.hull > 30 ? '#f2c14e' : '#ff5a4a';
-  const limit = G.loaded ? C.DRONE_LIMIT_LOADED : C.DRONE_LIMIT_EMPTY;
-  $('hDrone').textContent = T('hud.drone', { hits: G.droneHits || 0, limit, left: dronesLeft() });
-  $('hDroneBar').style.width = Math.min(100, (G.droneDmg || 0) * 100) + '%';
+  const pct = Math.round(clamp(G.droneDmg || 0, 0, 1) * 100);
+  const left = dronesLeft();
+  $('hDroneHits').textContent = T('hud.lbl.drone', { hits: G.droneHits || 0 });
+  $('hDrone').textContent = left > 0
+    ? T(G.loaded ? 'hud.droneLoaded' : 'hud.droneEmpty', { pct, left })
+    : '100% · ' + T(G.loaded ? 'hud.sunk' : 'hud.disabled');
+  $('hDroneBar').style.width = pct + '%';
   $('hGun').textContent = T('hud.gun', { n: G.gunHits || 0 });
   $('hCrew').textContent = T('hud.crew', { n: G.crewInjured || 0, total: C.CREW_TOTAL });
   $('hCrew').style.color = G.crewInjured ? '#ff8a7a' : '#e8f0f4';
@@ -1709,11 +1747,13 @@ function updateHud() {
   $('hObjective').textContent = G.phase === 'outbound' ? T('obj.outbound') : T('obj.return');
   const dest = G.phase === 'outbound' ? TERM_ZONE : VLCC_ZONE;
   const jam = G.gpsJam > 0;
+  const distance = Math.hypot(dest.x - S.x, dest.z - S.z);
+  updateBrakeHint(dest, distance, sp);
   if (G.gps) {
     $('hGps').style.display = 'block';
     const rel = wrapAngle(Math.atan2(dest.x - S.x, dest.z - S.z) - S.heading) + (jam ? rand(-3, 3) : 0);
     $('gpsArrow').style.transform = `rotate(${-rel}rad)`;
-    $('hDist').textContent = jam ? T('hud.gpsJam') : T(G.phase === 'outbound' ? 'hud.distTerm' : 'hud.distVlcc', { d: Math.round(Math.hypot(dest.x - S.x, dest.z - S.z) * 10).toLocaleString() });
+    $('hDist').textContent = jam ? T('hud.gpsJam') : T(G.phase === 'outbound' ? 'hud.distTerm' : 'hud.distVlcc', { d: Math.round(distance * 10).toLocaleString() });
   } else $('hGps').style.display = 'none';
   // 警告
   const w = [];

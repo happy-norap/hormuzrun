@@ -37,6 +37,8 @@
   #status { top: 12px; left: 12px; width: 280px; }
   #money { top: 12px; right: 12px; width: 270px; text-align: right; }
   .row { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; }
+  .droneRow { flex-wrap: wrap; row-gap: 0; }
+  #hDrone { margin-left: auto; }
   .lbl { color: #9bb7c4; }
   .big { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
   .pos { color: #7ee08a; } .neg { color: #ff6b5e; }
@@ -44,6 +46,8 @@
   .bar > div { height: 100%; background: #5fd17a; transition: width .2s; }
   #objective { top: 12px; left: 50%; transform: translateX(-50%); text-align: center; min-width: 300px; }
   #gpsArrow { display: inline-block; width: 34px; height: 34px; vertical-align: middle; transition: transform .1s linear; }
+  #hBrake { display: block; color: #ffd36a; font-weight: 700; }
+  #hBrake.due { background: #ffd36a; color: #17242e; border-radius: 3px; }
   #warn { position: fixed; top: 112px; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; }
   #warn div { background: rgba(170, 20, 10, 0.78); border: 1px solid #ff8a7a; padding: 5px 14px; border-radius: 6px; margin: 4px; font-weight: 700; font-size: 15px; animation: blink 0.8s infinite alternate; }
   #warn div.info { background: rgba(160, 120, 10, 0.78); border-color: #ffd36a; animation: none; }
@@ -219,7 +223,7 @@
     <div class="row"><span class="lbl" data-i18n="hud.lbl.cargo">積荷</span><span id="hCargo">空荷</span></div>
     <div class="row"><span class="lbl" data-i18n="hud.lbl.hull">船体状態</span><span id="hHull">100%</span></div>
     <div class="bar"><div id="hHullBar" style="width:100%"></div></div>
-    <div class="row"><span class="lbl" data-i18n="hud.lbl.drone">ドローン被弾</span><span id="hDrone">0回</span></div>
+    <div class="row droneRow"><span class="lbl" id="hDroneHits"></span><span id="hDrone"></span></div>
     <div class="bar"><div id="hDroneBar" style="width:0%; background:#ff7a4a"></div></div>
     <div class="row opt"><span class="lbl" data-i18n="hud.lbl.gun">銃撃被弾</span><span id="hGun">0発</span></div>
     <div class="row"><span class="lbl" data-i18n="hud.lbl.crew">乗組員</span><span id="hCrew">負傷 0 / 18名</span></div>
@@ -240,7 +244,7 @@
     <div id="hObjective" style="font-weight:700" data-i18n="obj.default">目的：原油ターミナルへ向かえ</div>
     <div id="hGps" style="margin-top:4px">
       <svg id="gpsArrow" viewBox="0 0 40 40"><polygon points="20,3 32,34 20,26 8,34" fill="#ffd36a" stroke="#000" stroke-width="1"/></svg>
-      <span id="hDist">--</span>
+      <span style="display:inline-block;vertical-align:middle"><span id="hDist">--</span><span id="hBrake"></span></span>
     </div>
   </div>
   <div id="warn"></div>

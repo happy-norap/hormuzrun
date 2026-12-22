@@ -68,10 +68,10 @@ Tôi biết lẽ ra không nên nhờ thêm nữa. …Cậu có thể ra khơi l
     'title.retreatHint': '<b>Điều quan trọng không phải kiếm được bao nhiêu, mà là biết dừng lại ở đâu.</b> Sau mỗi hợp đồng, bạn có thể chọn nhận việc tiếp hoặc rút lui.',
     'title.keysPc': '<b>Lái tàu:</b> A/D hoặc ←/→ (chỉ bẻ lái khi giữ phím, thả ra bánh lái sẽ về giữa; tàu vừa tiến vừa rẽ theo vòng cung)<br>' +
       '<b>Khác:</b> W/S, ↑/↓ ga · Space tăng tốc · G GPS · P tạm dừng (các công tắc ở cuối màn hình cũng dùng được bằng chuột)<br>' +
-      '<b>Nhận / giao dầu:</b> trong vòng tròn vàng, chọn "Dừng" hoặc giảm tốc đủ chậm',
+      '<b>Nhận / giao dầu:</b> Chọn Dừng sớm khi đến gần vòng tròn vàng (nhấn S 2 lần từ mức Thường). Khi bật DASH, Nửa tốc vẫn chạy nhanh. Tắt DASH trước khi đi tiếp.',
     'title.keysTouch': '<b>Lái tàu:</b> giữ ◀ ▶ ở góc dưới bên trái để bẻ lái, thả ra bánh lái sẽ về giữa<br>' +
       '<b>Khác:</b> ▲ tăng tốc, ▼ giảm tốc, DASH, GPS ở góc dưới bên phải · nút II phía trên để tạm dừng (chơi khi xoay ngang)<br>' +
-      '<b>Nhận / giao dầu:</b> trong vòng tròn vàng, nhấn ▼ để chuyển sang "Dừng"',
+      '<b>Nhận / giao dầu:</b> Chọn Dừng sớm khi đến gần vòng tròn vàng (nhấn ▼ 2 lần từ mức Thường). Khi bật DASH, Nửa tốc vẫn chạy nhanh. Tắt DASH trước khi đi tiếp.',
 
     'btn.continue': 'CHƠI TIẾP',
     'btn.continueSub': 'Từ STAGE {stage} / Tổng {banked}',
@@ -109,12 +109,12 @@ Tôi biết lẽ ra không nên nhờ thêm nữa. …Cậu có thể ra khơi l
 
     'msg.sail': 'STAGE {stage} Ra khơi!\nHướng tới cảng dầu',
     'msg.strait': 'Đã vào eo biển Hormuz\nKhông thể hủy hợp đồng nữa',
-    'msg.loaded': 'Đầy dầu! Trở về VLCC\nTàu nặng hơn, khó điều khiển hơn',
+    'msg.loaded': 'Đầy dầu! Trở về VLCC\nTàu nặng, hãy giảm tốc sớm hơn',
     'msg.spotted': '⚠ Bị tàu nhỏ vũ trang phát hiện!',
     'msg.warnShots': '⚠ Bắn cảnh cáo!',
     'msg.injured': 'Thuyền viên bị thương! ({n} người bị thương)',
-    'msg.droneLoaded': 'Trúng drone cảm tử! Hàng bốc cháy!\nĐộ bền còn: chịu thêm {n} phát',
-    'msg.droneEmpty': 'Trúng drone cảm tử!\nĐộ bền còn: chịu thêm {n} phát',
+    'msg.droneLoaded': 'Trúng drone cảm tử! Hàng bốc cháy!\nThêm {n} phát drone sẽ chìm',
+    'msg.droneEmpty': 'Trúng drone cảm tử!\nThêm {n} phát drone sẽ mất khả năng di chuyển',
     'msg.missile': '⚠ CẢNH BÁO TÊN LỬA!\nRời khỏi vòng tròn đỏ!',
     'msg.mineInvincible': 'Chạm thủy lôi! (Bất tử: không mất máu)',
     'msg.missileInvincible': 'Trúng tên lửa! (Bất tử: không mất máu)',
@@ -147,7 +147,7 @@ Tôi biết lẽ ra không nên nhờ thêm nữa. …Cậu có thể ra khơi l
     'hud.lbl.stage': 'Màn',
     'hud.lbl.cargo': 'Hàng',
     'hud.lbl.hull': 'Thân tàu',
-    'hud.lbl.drone': 'Trúng drone',
+    'hud.lbl.drone': 'Drone × {hits}',
     'hud.lbl.gun': 'Trúng đạn',
     'hud.lbl.crew': 'Thuyền viên',
     'hud.lbl.engine': 'Động cơ',
@@ -158,7 +158,12 @@ Tôi biết lẽ ra không nên nhờ thêm nữa. …Cậu có thể ra khơi l
     'hud.lbl.loss': 'Thiệt hại lần này',
     'hud.loaded': 'Đầy dầu',
     'hud.empty': 'Tàu rỗng',
-    'hud.drone': '{hits} lần / tối đa {limit} (còn {left})',
+    'hud.brakeAt': 'Giảm tốc khi còn ~{d} m',
+    'hud.brakeNow': 'Dừng: {key} × {n}',
+    'hud.droneEmpty': 'Hỏng {pct}% · {left} phát nữa tê liệt',
+    'hud.droneLoaded': 'Hỏng {pct}% · {left} phát nữa chìm',
+    'hud.disabled': 'Tê liệt',
+    'hud.sunk': 'Đã chìm',
     'hud.gun': '{n} phát',
     'hud.crew': 'Bị thương {n} / {total} người',
     'hud.expoLow': 'Thấp (ẩn mình)',
